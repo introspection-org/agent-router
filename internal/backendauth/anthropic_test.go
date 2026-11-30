@@ -29,4 +29,5 @@ func TestAnthropicHandler_Do(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, []internalapi.Header{{"Authorization", "Bearer sk-ant-oat01-token"}}, headers)
 	require.Equal(t, "Bearer sk-ant-oat01-token", requestHeaders["Authorization"])
+	require.NotContains(t, requestHeaders, "x-api-key")
 }
