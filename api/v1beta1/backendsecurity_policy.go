@@ -439,8 +439,10 @@ type OpenAISubjectToken struct {
 
 	// ServiceAccountToken obtains the subject token from the Kubernetes TokenRequest API, as a token for a
 	// ServiceAccount in the namespace of the policy. The issuer of the token is the Kubernetes API server,
-	// so the token exchange endpoint must be able to discover that issuer and fetch its keys: the cluster's
-	// ServiceAccount issuer and its OpenID Connect discovery document must be publicly reachable.
+	// so the token exchange endpoint must hold that issuer's keys. For OpenAI, it discovers the issuer and
+	// fetches its keys, so the cluster's ServiceAccount issuer and its OpenID Connect discovery document
+	// must be publicly reachable. Anthropic can instead take the issuer's keys inline when the federation
+	// issuer is registered, so a cluster-internal issuer works there.
 	//
 	// Unlike SPIFFEJWTSVID, each policy authenticates as its own ServiceAccount. The controller needs the
 	// "create" permission on the "serviceaccounts/token" subresource for that ServiceAccount, which can be
